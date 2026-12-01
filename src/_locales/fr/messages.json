@@ -367,7 +367,7 @@
     "message": "Traduction"
   },
   "options_models_help": {
-    "message": "Préconfigurés pour OVHcloud. Modifie-les seulement si un modèle est renommé."
+    "message": "Préconfigurés pour OVHcloud. Modifie-les seulement si un modèle est renommé. Pour des résumés en français, Olala-v1.0-mini-7A1B peut être plus fiable."
   },
   "options_models_reset": {
     "message": "Rétablir les modèles par défaut"
