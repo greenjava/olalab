@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-i18n="options_title">Settings — OlaLab</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="../icons/logo.png" alt="" width="64" height="64" class="logo" />
+        <div>
+          <h1>OlaLab</h1>
+          <p data-i18n="options_tagline">Translate, rephrase and summarize with Olala.</p>
+        </div>
+      </div>
+      <span class="version"></span>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2 data-i18n="options_token_title">OVHcloud token</h2>
+        <p class="help" data-i18n="options_token_help">
+          OlaLab only uses OVHcloud AI Endpoints. Paste your API token: it stays in this browser and is
+          only sent to OVHcloud.
+        </p>
+
+        <div class="field">
+          <label for="token" data-i18n="options_token_label">API token</label>
+          <div class="secret">
+            <input
+              id="token"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              data-i18n-placeholder="options_token_placeholder"
+              placeholder="Paste your OVHcloud token"
+            />
+            <button type="button" id="reveal-token" class="ghost" data-i18n="options_reveal">Show</button>
+          </div>
+          <p class="hint">
+            <span data-i18n="options_token_hint">
+              OVHcloud customer account → Public Cloud → AI Endpoints → API key.
+            </span>
+            <a
+              id="token-help"
+              href="https://www.ovhcloud.com/en/public-cloud/ai-endpoints/"
+              target="_blank"
+              rel="noreferrer"
+              data-i18n="options_token_link"
+            >
+              Open the AI Endpoints page
+            </a>
+          </p>
+        </div>
+
+        <div class="row">
+          <button type="button" id="test-token" class="secondary" data-i18n="options_token_test">
+            Test the token
+          </button>
+          <span id="token-status" class="hint"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <details>
+          <summary data-i18n="options_models_title">Olala models</summary>
+          <p class="help" data-i18n="options_models_help">
+            Preconfigured for OVHcloud. Change them only if a model is renamed.
+          </p>
+          <div class="grid">
+            <div class="field">
+              <label for="modelTranslate" data-i18n="options_model_translate">Translation</label>
+              <input id="modelTranslate" type="text" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="modelSummarize" data-i18n="options_model_summarize">Summaries</label>
+              <input id="modelSummarize" type="text" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="modelChat" data-i18n="options_model_chat">Rephrasing and fixing</label>
+              <input id="modelChat" type="text" spellcheck="false" />
+            </div>
+          </div>
+          <button type="button" id="reset-models" class="ghost" data-i18n="options_models_reset">
+            Restore the default models
+          </button>
+        </details>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_languages_title">Languages</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="translateTarget" data-i18n="options_translation">Translation</label>
+            <select id="translateTarget">
+              <option value="auto" data-i18n="options_target_auto">FR ↔ EN automatic</option>
+              <option value="fr" data-i18n="options_target_fr">Always to French</option>
+              <option value="en" data-i18n="options_target_en">Always to English</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="output" data-i18n="options_output">Summary language</label>
+            <select id="output">
+              <option value="fr" data-i18n="options_output_fr">In French</option>
+              <option value="en" data-i18n="options_output_en">In English</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_style_title">Style</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="tone" data-i18n="options_tone">Rephrase tone</label>
+            <select id="tone">
+              <option value="neutre" data-i18n="options_tone_neutre">Neutral</option>
+              <option value="professionnel" data-i18n="options_tone_professionnel">Professional</option>
+              <option value="decontracte" data-i18n="options_tone_decontracte">Casual</option>
+              <option value="academique" data-i18n="options_tone_academique">Academic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="length" data-i18n="options_length">Summary length</label>
+            <select id="length">
+              <option value="court" data-i18n="options_length_court">Short</option>
+              <option value="moyen" data-i18n="options_length_moyen">Medium</option>
+              <option value="detaille" data-i18n="options_length_detaille">Detailed</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_interface_title">Interface</h2>
+
+        <label class="check">
+          <input type="checkbox" id="toolbar" />
+          <span data-i18n="options_ui_toolbar">Show the floating bar near the selection</span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="autoReplace" />
+          <span data-i18n="options_ui_auto_replace">
+            Automatically replace text in editable fields (Ctrl+Z to undo)
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="directMode" />
+          <span data-i18n="options_ui_direct">
+            Replace directly in fields without showing the panel
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="context" />
+          <span data-i18n="options_ui_context">
+            Send the paragraph around the selection as context
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="markdown" />
+          <span data-i18n="options_ui_markdown">Render Markdown in results (bold, lists, headings)</span>
+        </label>
+
+        <p class="hint" data-i18n="options_ui_diff_hint">
+          The before/after diff appears for editable fields when “Automatically replace” and “Direct
+          mode” are off. Outside editable fields, there is nothing to replace.
+        </p>
+
+        <fieldset class="field">
+          <legend data-i18n="options_ui_actions">Floating bar actions</legend>
+          <div id="actions" class="checks"></div>
+        </fieldset>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_sites_title">Sites</h2>
+        <p class="help" data-i18n="options_sites_help">
+          Rules applied to the page’s domain. A domain also covers its subdomains.
+        </p>
+        <div class="field">
+          <label for="sitesDisabled" data-i18n="options_sites_disabled">Disable the floating bar</label>
+          <textarea id="sitesDisabled" rows="4" placeholder="example.com&#10;intranet.example.org"></textarea>
+          <p class="hint" data-i18n="options_sites_disabled_hint">
+            One domain per line. Actions remain available from the context menu and the popup.
+          </p>
+        </div>
+        <div class="field">
+          <label for="sitesTargets" data-i18n="options_sites_targets">
+            Translation target language per domain
+          </label>
+          <textarea id="sitesTargets" rows="3" placeholder="example.com = fr&#10;news.example.org = en"></textarea>
+          <p class="hint" data-i18n="options_sites_targets_hint">
+            Format: domain = fr or domain = en. Takes precedence over the global setting.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_limits_title">Limits</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="maxSelectionChars" data-i18n="options_limit_selection">Maximum selection (characters)</label>
+            <input id="maxSelectionChars" type="number" min="500" step="500" />
+          </div>
+          <div class="field">
+            <label for="maxPageChars" data-i18n="options_limit_page">Maximum page analyzed (characters)</label>
+            <input id="maxPageChars" type="number" min="10000" step="10000" />
+          </div>
+        </div>
+        <p class="hint" data-i18n="options_limits_hint">
+          Beyond these limits, text is truncated (page summary) or refused (selection).
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="options_shortcuts_title">Shortcuts</h2>
+        <dl class="keys">
+          <div>
+            <dt>Ctrl + Shift + Y</dt>
+            <dd>
+              <span data-i18n="options_shortcut_translate">Translate the selection</span>
+              <span class="shortcut-state" data-shortcut="translate-selection"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Ctrl + Shift + U</dt>
+            <dd>
+              <span data-i18n="options_shortcut_rephrase">Rephrase the selection</span>
+              <span class="shortcut-state" data-shortcut="rephrase-selection"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Ctrl + Shift + H</dt>
+            <dd>
+              <span data-i18n="options_shortcut_summarize">Summarize the selection</span>
+              <span class="shortcut-state" data-shortcut="summarize-selection"></span>
+            </dd>
+          </div>
+          <div>
+            <dt>Ctrl + Shift + E</dt>
+            <dd>
+              <span data-i18n="options_shortcut_page">Summarize the page</span>
+              <span class="shortcut-state" data-shortcut="summarize-page"></span>
+            </dd>
+          </div>
+        </dl>
+        <p class="hint" data-i18n="options_shortcuts_hint">
+          Chrome may keep an old shortcut or leave the field empty after an update. Click the pencil
+          in chrome://extensions/shortcuts (Firefox: about:addons → “Manage shortcuts”) to assign it.
+          Shortcuts also work directly in the page, even when Chrome reports them as unassigned.
+        </p>
+        <div class="row">
+          <button type="button" id="copy-shortcuts-url" class="secondary" data-i18n="options_copy_shortcuts">
+            Copy the shortcuts address
+          </button>
+          <span id="shortcuts-status" class="hint"></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bar">
+      <button type="button" id="save" class="primary" data-i18n="options_save">Save</button>
+      <button type="button" id="reset" class="secondary" data-i18n="options_reset">Reset</button>
+      <span id="status" class="status" role="status"></span>
+    </footer>
+
+    <script src="../shared/i18n.js"></script>
+    <script src="../shared/constants.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
