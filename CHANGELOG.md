@@ -21,7 +21,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Local history with favorites, per-site rules, surrounding context and Markdown rendering.
 - Formatting preservation for rich selections and Markdown source editors.
 - Localized interface in English (default) and French.
-- Shared fairy-and-daisy icon set and large logo.
+- Olala duck icon set and large logo, used for the toolbar, store listing, settings header and README.
 
 [Unreleased]: https://github.com/greenjava/olalab/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/greenjava/olalab/releases/tag/v0.1.0

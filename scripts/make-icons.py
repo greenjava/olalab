@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Generate the extension icons and the large logo from the source artwork.
 
-Sources (assets/, not shipped):
-  icon-flower.png  daisy only, used for the toolbar/store icons
-  logo-fairy.png   fairy on the daisy, used for the options header and README
+Source (assets/, not shipped):
+  olala.png  Olala duck, used for the toolbar/store icons and the large logo
 
 Outputs:
   src/icons/icon-*.png  transparent square icons
@@ -48,15 +47,17 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     DOCS.mkdir(parents=True, exist_ok=True)
 
-    flower = Image.open(ASSETS / "icon-flower.png")
-    fairy = Image.open(ASSETS / "logo-fairy.png")
+    duck = Image.open(ASSETS / "olala.png")
 
     for size in ICON_SIZES:
         path = OUT / f"icon-{size}.png"
-        square(flower, size).save(path, "PNG", optimize=True)
+        # Small sizes need every pixel: use a tighter margin.
+        square(duck, size, padding=0.02 if size <= 32 else PADDING).save(
+            path, "PNG", optimize=True
+        )
         print(f"✓ {path.relative_to(ROOT)}")
 
-    logo = square(fairy, LOGO_SIZE)
+    logo = square(duck, LOGO_SIZE)
     for path in (OUT / "logo.png", DOCS / "logo.png"):
         logo.save(path, "PNG", optimize=True)
         print(f"✓ {path.relative_to(ROOT)}")
