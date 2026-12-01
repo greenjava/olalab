@@ -135,6 +135,8 @@ Actions du panneau :
   les réglages avancés.
 - Les résumés de page sont découpés et bornés par les limites configurées.
 - Les quotas OVHcloud s’appliquent ; un 429 demande de réessayer dans un instant.
+- Les modèles Olala de chat réfléchissent avant de répondre : le résultat peut mettre quelques
+  secondes de plus à apparaître.
 
 ## Développement
 

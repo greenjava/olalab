@@ -116,8 +116,13 @@ then stream the merged summary.
 - **`Olala-v1.0-summarise`**: summarization model on the OpenAI-compatible chat API. It reasons and
   writes structured summaries; it may receive our normal summary prompts.
 - **`Olala-v1.0-mini-7A1B`**: general chat model used for rephrasing, correcting and follow-ups.
+- **Reasoning**: mini and summarise reason before answering. `max_tokens` covers reasoning **and**
+  the final answer, so `tokenBudget()` adds 2,000 tokens for these models. Reasoning deltas refresh
+  the activity timer, show `status_reasoning`, and are never inserted into the result.
 - **Catalog**: public, at `GET /v1/models`. Chat requests need `Authorization: Bearer <token>`.
 - **Free tier**: OVHcloud rate-limits requests; a 429 asks the user to retry shortly.
+- **Token test**: use a real completion budget (1,024 tokens). A 16-token request only produces
+  `message.reasoning` and no `message.content`.
 
 ## Commands
 

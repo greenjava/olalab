@@ -206,6 +206,9 @@
   "error_provider_response": {
     "message": "Erreur renvoyée par le fournisseur."
   },
+  "error_reasoning_only": {
+    "message": "Olala a réfléchi mais n’a pas produit de réponse (budget de tokens épuisé). Réessaie ou choisis un modèle plus direct."
+  },
   "error_selection_too_long": {
     "message": "Sélection trop longue : $COUNT$ caractères (maximum $MAX$). Sélectionne un passage plus court, ou utilise « Résumer la page ».",
     "placeholders": {
@@ -772,6 +775,9 @@
         "content": "$2"
       }
     }
+  },
+  "status_reasoning": {
+    "message": "Olala réfléchit…"
   },
   "status_synthesizing": {
     "message": "Synthèse du résumé…"

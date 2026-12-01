@@ -128,6 +128,7 @@ Panel actions:
   expected, set the summary model to `Olala-v1.0-mini-7A1B` in the advanced settings.
 - Page summaries are map-reduced and bounded by the configured limits.
 - OVHcloud rate limits apply; a 429 asks you to retry shortly.
+- Olala chat models reason before answering, so results can take a few extra seconds to appear.
 
 ## Development
 

@@ -232,6 +232,18 @@ function isTranslationTask(action) {
   return action === 'translate' || action === 'rephrase_translate';
 }
 
+const REASONING_HEADROOM = 2000;
+
+/** Olala chat models reason before answering; max_tokens covers both channels. */
+function isReasoningModel(model) {
+  return /olala/i.test(String(model || '')) && !/translate/i.test(String(model || ''));
+}
+
+function tokenBudget(maxTokens, model) {
+  if (!maxTokens || !isReasoningModel(model)) return maxTokens;
+  return maxTokens + REASONING_HEADROOM;
+}
+
 /** OVHcloud Olala translate expects source/target fields and no system prompt. */
 function isDedicatedTranslationModel(model) {
   return /olala[^/]*translate/i.test(String(model || ''));
@@ -770,6 +782,7 @@ async function callOpenAI({
   temperature,
   stream,
   onDelta,
+  onStatus,
   signal,
   touch,
 }) {
@@ -798,12 +811,17 @@ async function callOpenAI({
     const data = await response.json().catch(() => ({}));
     const message = data && data.choices && data.choices[0] && data.choices[0].message;
     const text = message && typeof message.content === 'string' ? message.content : '';
-    if (!text.trim()) throw new Error(t('error_empty_response'));
+    if (!text.trim()) {
+      const reasoning = message && (message.reasoning || message.reasoning_content);
+      if (reasoning) throw new Error(t('error_reasoning_only'));
+      throw new Error(t('error_empty_response'));
+    }
     if (onDelta) onDelta(text);
     return text;
   }
 
   let result = '';
+  let sawReasoning = false;
   await streamSSE(response, (payload) => {
     if (payload === '[DONE]') return;
     let json;
@@ -815,6 +833,17 @@ async function callOpenAI({
     if (json.error) throw new Error(json.error.message || t('error_provider_response'));
     const choice = json.choices && json.choices[0];
     const delta = choice && (choice.delta || choice.message);
+
+    const reasoning =
+      delta && (typeof delta.reasoning === 'string' ? delta.reasoning : delta.reasoning_content);
+    if (reasoning) {
+      if (!sawReasoning) {
+        sawReasoning = true;
+        if (onStatus) onStatus(t('status_reasoning'));
+      }
+      if (touch) touch();
+    }
+
     const text = delta && typeof delta.content === 'string' ? delta.content : '';
     if (text) {
       result += text;
@@ -844,6 +873,7 @@ async function summarizePageJob({ page, settings, route, post, signal, touch }) 
     stream: true,
     signal,
     touch,
+    onStatus: (text) => post({ type: 'status', text }),
   };
 
   const clipped = content.slice(0, settings.limits.maxPageChars);
@@ -866,7 +896,12 @@ async function summarizePageJob({ page, settings, route, post, signal, touch }) 
 
   if (used.length <= 1) {
     const prepared = pageSummarizeMessages(page, clipped, lang, settings.summary.length);
-    await callModel({ ...base, ...prepared, onDelta: (text) => post({ type: 'delta', text }) });
+    await callModel({
+      ...base,
+      ...prepared,
+      maxTokens: tokenBudget(prepared.maxTokens, route.model),
+      onDelta: (text) => post({ type: 'delta', text }),
+    });
     done();
     return;
   }
@@ -883,7 +918,7 @@ async function summarizePageJob({ page, settings, route, post, signal, touch }) 
         ...base,
         ...prepared,
         stream: false,
-        maxTokens: 600,
+        maxTokens: tokenBudget(600, route.model),
         temperature: 0.2,
       })
     );
@@ -900,7 +935,12 @@ async function summarizePageJob({ page, settings, route, post, signal, touch }) 
     settings.summary.length,
     clipped.length > maxChunks * settings.limits.chunkChars
   );
-  await callModel({ ...base, ...prepared, onDelta: (text) => post({ type: 'delta', text }) });
+  await callModel({
+    ...base,
+    ...prepared,
+    maxTokens: tokenBudget(prepared.maxTokens, route.model),
+    onDelta: (text) => post({ type: 'delta', text }),
+  });
   done();
 }
 
@@ -988,12 +1028,13 @@ async function runJob({ port, message, post, signal, touch, isTimedOut }) {
     model: route.model,
     messages,
     extraBody,
-    maxTokens: prepared.maxTokens,
+    maxTokens: tokenBudget(prepared.maxTokens, route.model),
     temperature,
     stream: true,
     signal,
     touch,
     onDelta: (delta) => post({ type: 'delta', text: delta }),
+    onStatus: (text) => post({ type: 'status', text }),
   });
 
   if (isTimedOut()) throw new Error(t('error_timeout'));
@@ -1022,7 +1063,7 @@ async function testToken(token, models) {
         systemMessage('Tu es un test de connexion. Réponds uniquement par : OK'),
         userMessage('Réponds uniquement par : OK'),
       ],
-      maxTokens: 16,
+      maxTokens: 1024,
       temperature: 0,
       stream: false,
       signal: controller.signal,

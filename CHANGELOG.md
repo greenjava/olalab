@@ -9,6 +9,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.1.0] - 2026-12-01
 
+### Fixed
+
+- The token test now allows enough completion tokens for the Olala reasoning channel, and reports a
+  clear error when a model reasons without producing an answer.
+- Chat models get extra completion budget so reasoning no longer truncates the final answer.
+
 ### Added
 
 - First release of OlaLab, focused on OVHcloud AI Endpoints and the Olala models.

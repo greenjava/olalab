@@ -129,7 +129,20 @@ function handler(req, res) {
     const system = (messages.find((m) => m.role === 'system') || {}).content || '';
     const user = (messages.find((m) => m.role === 'user') || {}).content || '';
 
-    let text = MOCK[pickKind(system)] || MOCK.translate;
+    const kind = pickKind(system);
+    let text = MOCK[kind] || MOCK.translate;
+    let reasoning = '';
+    let reasoningOnly = false;
+
+    // Reasoning models spend completion tokens on reasoning first. Reproduce
+    // that: a tiny max_tokens leaves no room for the final answer.
+    if (kind === 'test') {
+      reasoning = 'The user says: "Réponds uniquement par : OK". They want OK.';
+      if (!payload.max_tokens || payload.max_tokens < 512) {
+        text = '';
+        reasoningOnly = true;
+      }
+    }
 
     // Context is sent in the user message; echo a marker so tests can check it.
     if (/Contexte \(référence uniquement/.test(user)) {
@@ -162,7 +175,10 @@ function handler(req, res) {
 
     if (!payload.stream) {
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content: text } }] }));
+      const message = { role: 'assistant', content: text };
+      if (reasoning) message.reasoning = reasoning;
+      const finish = reasoningOnly ? 'length' : 'stop';
+      res.end(JSON.stringify({ choices: [{ message, finish_reason: finish }] }));
       return;
     }
 

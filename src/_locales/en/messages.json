@@ -206,6 +206,9 @@
   "error_provider_response": {
     "message": "Error returned by the provider."
   },
+  "error_reasoning_only": {
+    "message": "Olala reasoned but produced no answer (token budget exhausted). Try again or pick a more direct model."
+  },
   "error_selection_too_long": {
     "message": "Selection too long: $COUNT$ characters (maximum $MAX$). Select a shorter passage, or use “Summarize page”.",
     "placeholders": {
@@ -772,6 +775,9 @@
         "content": "$2"
       }
     }
+  },
+  "status_reasoning": {
+    "message": "Olala is thinking…"
   },
   "status_synthesizing": {
     "message": "Synthesizing the summary…"
